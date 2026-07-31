@@ -1,0 +1,258 @@
+/* CSS dəyişənləri */
+:root {
+  --bg-color: #000;
+  --fg-color: #fff;
+  --btn-bg: rgba(255,255,255,0.1);
+  --btn-hover: rgba(255,255,255,0.2);
+  --btn-shadow: 0 0 15px rgba(255,255,255,0.3);
+  --signature-color: #16d9ff;
+  --signature-shadow: rgba(22, 217, 255, 0.78);
+}
+
+.light-theme {
+  --bg-color: #fff;
+  --fg-color: #000;
+  --btn-bg: rgba(0,0,0,0.1);
+  --btn-hover: rgba(0,0,0,0.2);
+  --btn-shadow: 0 0 15px rgba(0,0,0,0.3);
+  --signature-color: #d41747;
+  --signature-shadow: rgba(212, 23, 71, 0.5);
+}
+
+/* Əsas tərtibat */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0px;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  background-repeat: no-repeat;
+  color: var(--fg-color);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Sol yuxarıdakı elektron saat */
+.flip-clock {
+  --cyan: #16d9ff;
+  --red: #ff4b55;
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 20;
+  width: min(380px, calc(100vw - 48px));
+  padding: 18px 20px 16px;
+  color: var(--fg-color);
+  background: linear-gradient(135deg, rgba(5, 21, 28, 0.94), rgba(0, 0, 0, 0.8));
+  border: 1px solid rgba(22, 217, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: inset 0 0 24px rgba(22, 217, 255, 0.12), 0 0 20px rgba(22, 217, 255, 0.28), 0 0 30px rgba(255, 75, 85, 0.12);
+  font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.flip-clock::before,
+.flip-clock::after {
+  position: absolute;
+  width: 62px;
+  height: 6px;
+  content: "";
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.flip-clock::before { top: -2px; left: 24px; }
+.flip-clock::after { right: 24px; bottom: -2px; background: var(--red); box-shadow: 0 0 12px var(--red); }
+
+.flip-clock__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.flip-clock__signal {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--red));
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.flip-clock__display { display: flex; align-items: flex-start; justify-content: center; gap: 8px; }
+.flip-clock__group { min-width: 88px; text-align: center; }
+.flip-clock__group > span { display: block; margin-top: 7px; color: var(--cyan); font-size: 9px; font-weight: 800; }
+.flip-clock__group--seconds > span { color: var(--red); }
+
+.flip-clock__digits {
+  padding: 9px 4px;
+  color: #f5f7f8;
+  background: linear-gradient(#262a2d 48%, #090a0b 52%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 7px #000, 0 3px 8px rgba(0, 0, 0, 0.6);
+  font-family: "Courier New", monospace;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.flip-clock__group--seconds .flip-clock__digits { color: var(--red); text-shadow: 0 0 10px rgba(255, 75, 85, 0.7); }
+.flip-clock__separator { padding-top: 8px; color: var(--fg-color); font-size: 33px; line-height: 1; }
+
+.flip-clock__date { display: grid; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(22, 217, 255, 0.42); text-align: center; }
+.flip-clock__date strong { color: var(--cyan); font-size: 16px; }
+.flip-clock__date span { font-size: 13px; font-weight: 700; }
+
+.light-theme .flip-clock { background: rgba(239, 251, 255, 0.95); }
+
+.creator-signature {
+  position: fixed;
+  top: 292px;
+  left: 34px;
+  z-index: 20;
+  max-width: min(360px, calc(100vw - 68px));
+  margin: 0;
+  color: var(--signature-color);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: clamp(20px, 2vw, 31px);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-shadow: 0 0 5px var(--signature-shadow), 0 0 16px var(--signature-shadow);
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.creator-signature::after {
+  display: block;
+  width: min(250px, 75%);
+  height: 2px;
+  margin-top: 9px;
+  content: "";
+  background: currentColor;
+  box-shadow: 0 0 10px var(--signature-shadow);
+}
+
+@media (max-width: 600px) {
+  .flip-clock { top: 12px; left: 12px; width: min(330px, calc(100vw - 24px)); padding: 14px; }
+  .flip-clock__group { min-width: 68px; }
+  .flip-clock__digits { font-size: 32px; }
+  .flip-clock__separator { font-size: 25px; }
+  .creator-signature { top: 205px; left: 20px; max-width: calc(100vw - 40px); font-size: 23px; }
+  #wBody { transform: translateY(72px); }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) and (min-height: 481px) {
+  .flip-clock { top: 16px; left: 16px; width: 255px; padding: 14px; }
+  .flip-clock__group { min-width: 57px; }
+  .flip-clock__digits { font-size: 29px; }
+  .flip-clock__separator { font-size: 23px; }
+  .creator-signature { top: 235px; left: 22px; max-width: 270px; font-size: 20px; }
+  #wBody { width: 42vh; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .flip-clock { top: 10px; left: 10px; width: 205px; padding: 10px; }
+  .flip-clock__topline { padding-bottom: 7px; font-size: 8px; }
+  .flip-clock__signal { width: 38px; }
+  .flip-clock__display { gap: 3px; }
+  .flip-clock__group { min-width: 47px; }
+  .flip-clock__group > span { margin-top: 4px; font-size: 6px; }
+  .flip-clock__digits { padding: 6px 2px; font-size: 24px; }
+  .flip-clock__separator { padding-top: 5px; font-size: 19px; }
+  .flip-clock__date { gap: 3px; margin-top: 8px; padding-top: 7px; }
+  .flip-clock__date strong { font-size: 10px; }
+  .flip-clock__date span { font-size: 8px; }
+  .creator-signature { top: 145px; left: 15px; max-width: 205px; font-size: 17px; }
+  .creator-signature::after { margin-top: 5px; }
+  #wBody { width: 52vh; transform: none; }
+}
+
+/* Tema dəyişmə düyməsi */
+#theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  font-size: 2rem;
+  background: var(--btn-bg);
+  border: 2px solid var(--fg-color);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  box-shadow: var(--btn-shadow);
+  transition: all 0.3s ease;
+  color: var(--fg-color);
+  user-select: none;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1) rotate(15deg);
+  background: var(--btn-hover);
+}
+
+#theme-toggle:active {
+  transform: scale(0.9);
+}
+
+/* Şaquli xətt */
+.vline {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  height: 50vh;
+  width: 2px;
+  background-color: var(--fg-color);
+  z-index: -1;
+  opacity: 0.5;
+  visibility: hidden;
+}
+
+.gsapWrapper {
+  visibility: hidden;
+}
+
+#wBody {
+  position: relative;
+  aspect-ratio: 1/1;
+}
+
+@media (orientation: landscape) {
+  #wBody { width: 65vh; }
+}
+@media (orientation: portrait) {
+  #wBody { height: 65vw; }
+}
+
+#watch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  overflow: visible;
+}
+
+#watchSVG {
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  color: var(--fg-color);          /* currentColor üçün əsas rəng */
+  transition: color 0.5s ease;
+}
